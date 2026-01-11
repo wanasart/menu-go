@@ -1,6 +1,7 @@
 "use client";
 
 import { ShoppingCart, Utensils } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useNavbarUI } from "@/components/UiProvider";
@@ -20,14 +21,16 @@ export function Navbar() {
         </div>
       </div>
 
-      <Button variant="outline" size="icon" className="relative">
-        <ShoppingCart className="h-5 w-5" />
-        {orderCount > 0 && (
-          <Badge className="absolute -right-2 -top-2 px-1">
-            {orderCount}
-          </Badge>
-        )}
-      </Button>
+      <Link href="/order">
+        <Button variant="outline" size="icon" className="relative">
+          <ShoppingCart className="h-5 w-5" />
+          {orderCount > 0 && (
+            <Badge className="absolute -right-2 -top-2 px-1">
+              {orderCount}
+            </Badge>
+          )}
+        </Button>
+      </Link>
     </div>
   );
 }
